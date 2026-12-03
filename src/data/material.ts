@@ -9,8 +9,8 @@ export const material: Project = {
   role: "Data preprocessing, transformer training & evaluation",
   team: "Georgia Tech CS 4641 · Group 66",
   intro: "I fine-tuned DeiT-Small to recognize 23 materials in photographs.",
-  cardSummary: "DeiT-Small reached 86.38% on the MINC test set. I then tested center crops and surface masks on images where the model confused nearby materials.",
-  deck: "Our ResNet18 scored 78.07% on the MINC test set. DeiT-Small reached 86.38%. I reviewed its validation errors, adjusted the loss for common mix-ups, and tested crops and masks around the labeled surface.",
+  cardSummary: "DeiT-Small with center crops and selective surface masks reached 88.70% on MINC validation and 88.24% on the held-out test set.",
+  deck: "Our ResNet18 scored 78.07% on the MINC test set. My first DeiT-Small reached 86.38% on the same images. After fine-tuning on common mix-ups and adding center crops and selective surface masks, the final model scored 88.70% on validation. It reached 88.24% on the held-out test set.",
   tags: ["PyTorch", "scikit-learn", "DeiT-Small", "EfficientSAM"],
   hero: "material-recognition/review-budget",
   systems: [
@@ -44,6 +44,13 @@ export const material: Project = {
       summary: "I gave EfficientSAM-Ti the labeled center point to get a mask of the surface. A small classifier pooled the DeiT patches inside the mask and in a narrow ring around it, then added its material scores to the existing prediction. This changed a bowl from metal to ceramic and a sofa from paper to leather. It also changed a correctly classified brick floor to “other.”",
       detail: "I froze EfficientSAM and both DeiT backbones and trained 17,687 parameters in the surface classifier. A separately trained version that pooled patches inside the mask’s bounding rectangle got 2,547 images right, one fewer than the mask. For selective segmentation, I set a confidence threshold using two validation folds and applied it to the third, rotating until each image had been evaluated once. I tested budgets of 5%, 10%, 20% and 40%.",
       tags: ["EfficientSAM-Ti", "Mask pooling", "Confidence threshold"], media: [],
+    },
+    {
+      id: "held-out-test", label: "5. Held-out test",
+      headline: "5. Test the final model",
+      summary: "The final model used point-prompted segmentation on 519 of 5,750 held-out images. Compared with using only the full image and center crop, segmentation corrected 56 errors and turned 36 correct predictions into errors. That gave the model 20 more correct answers overall.",
+      detail: "The official MINC-2500 test split contains 250 images for each of the 23 materials. Before testing, I fixed the model weights, the 10% segmentation budget and the confidence threshold calibrated on 1,916 validation images. On the test set, 9.03% of images triggered segmentation.",
+      tags: ["MINC-2500 split 1", "Paired predictions"], media: [],
     },
     {
       id: "runtime", label: "Inference time and P99",

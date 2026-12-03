@@ -53,7 +53,7 @@ export function MaterialResults({ section }: { section: string }) {
         <p>I also tried replacing the fixed crop with a YOLO26n object box and kept the classifier frozen. That fixed 5 images and introduced 17 errors, dropping the total from 2,537 to 2,525. A box around a bowl can still include both the ceramic rim and the food inside.</p>
       </ResultsTable>;
     case "selective-segmentation":
-      return <ResultsTable id="mask-scores" caption="Segmenting every image or only low-confidence images"
+      return <ResultsTable id="mask-scores" caption="Point-prompted segmentation on 2,875 MINC validation images"
         columns={["Policy", "Calls / 2,875", "Correct", "Top-1", "Fixed", "New errors"]}
         rows={[
           ["Full image + center crop", "0", "2,537", "88.24%", "—", "—"],
@@ -63,8 +63,15 @@ export function MaterialResults({ section }: { section: string }) {
         ]}>
         <p>I used the model’s highest class probability to decide whether to run segmentation. At the planned 20% budget, 572 images fell below the threshold. That saved 2,303 mask computations (80.10%) and gave the same label as always segmenting on every image.</p>
         <p>The 10% budget scored highest on validation. It missed five corrections that always segmenting made, but also avoided seven new errors. On the 105 difficult images from the crop experiment, segmentation raised the number correct from one to three.</p>
-        <p className="material-note">Fixes and new errors in this table are relative to the full-image and center-crop model. The later tuning and segmentation results are development validation scores. The held-out MINC test score is for the original DeiT-Small.</p>
+        <p className="material-note">Fixes and new errors are relative to the full-image and center-crop model on the same validation images. Each image was scored once using a threshold set on the other two validation folds.</p>
       </ResultsTable>;
+    case "held-out-test":
+      return <ResultsTable id="held-out-test-scores" caption="Final model on 5,750 held-out MINC test images"
+        columns={["Model", "Images segmented", "Correct", "Top-1 accuracy"]}
+        rows={[
+          ["Full image + center crop", "0", "5,054", "87.90%"],
+          ["Full image + center crop + selective segmentation (10% budget)", "519", "5,074", "88.24%"],
+        ]} />;
     case "runtime":
       return <ResultsTable id="runtime-scores" caption="One image to one label, milliseconds per image"
         columns={["Inference path", "Mean", "P50", "P95", "P99"]}
