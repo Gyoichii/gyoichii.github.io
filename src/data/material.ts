@@ -28,7 +28,7 @@ export const material: Project = {
       paragraphs: [
         "Glass and mirror went from 19 mix-ups to 12. Fabric and leather went from 18 to 16. I tried a separate rule for the 57 images where fabric and leather ranked first and second in either order. All five validation folds kept the original threshold. Adding a center crop for those 57 images fixed one prediction and introduced three errors.",
       ],
-      detail: "I selected pairs with at least ten mix-ups between them. The extra pairwise loss had a weight of 0.35. I also changed the augmentation and crop scale. Running the original checkpoint at 336 pixels gave 85.36%. With the new training settings, epoch 4 of 6 gave the best validation score. All subsequent MINC experiments used this same validation set for development.",
+      detail: "I selected pairs with at least ten mix-ups between them. I set the pairwise loss weight to 0.35 and also changed the input size, augmentation and crop scale. The increase from 86.40% to 87.10% measures their combined effect. Running the original checkpoint at 336 pixels gave 85.36%. With the new training settings, epoch 4 of 6 gave the best validation score. All subsequent MINC experiments used this same validation set for development.",
       tags: ["Confusion matrix", "Pairwise loss", "Threshold tuning"], media: [],
     },
     {
@@ -51,6 +51,13 @@ export const material: Project = {
       summary: "The final model used point-prompted segmentation on 519 of 5,750 held-out images. Compared with using only the full image and center crop, segmentation corrected 56 errors and turned 36 correct predictions into errors. That gave the model 20 more correct answers overall.",
       detail: "The official MINC-2500 test split contains 250 images for each of the 23 materials. Before testing, I fixed the model weights, the 10% segmentation budget and the confidence threshold calibrated on 1,916 validation images. On the test set, 9.03% of images triggered segmentation.",
       tags: ["MINC-2500 split 1", "Paired predictions"], media: [],
+    },
+    {
+      id: "hyperparameters", label: "Training hyperparameters",
+      headline: "Compare training hyperparameters",
+      summary: "After the held-out test, I revisited two training decisions on the development validation set. First I compared training DeiT with and without the extra penalty for confusing seven pairs of materials. Then I varied the learning rate and auxiliary loss weight of the surface classifier one at a time.",
+      detail: "For the surface classifier I reused the same frozen DeiT and EfficientSAM features from 48,875 training images. All five settings used AdamW, batches of 256 and the original cosine schedule. I compared epoch 9 in every run. Within each seed, every run saw the same minibatches in the same order. The confidence rule sent the same 293 of 2,875 validation images to segmentation.",
+      tags: ["Controlled comparisons", "MINC validation"], media: [],
     },
     {
       id: "runtime", label: "Inference time and P99",

@@ -49,7 +49,7 @@ export function MaterialResults({ section }: { section: string }) {
           ["Full image + magnified center crop", "2,537", "88.24%", "43", "18"],
         ]}>
         <p className="material-note">Fixes and new errors compare each row with the row above it.</p>
-        <p>I reviewed 105 images where the correct material had ranked fourth or lower. In 43 of them, other materials, occlusion or a nearby object made the target hard to pick out. The magnified crop alone identified 16 of the 105. After combining it with the full image, the model kept only one of those correct answers.</p>
+        <p>I reviewed 105 images where the correct material had ranked fourth or lower. In 43 of them, other materials, occlusion or a nearby object made the target hard to pick out. Before fine-tuning, I compared two center crops on those 105 images with the same frozen classifier. The 128-pixel crop got 14 right and the 224-pixel crop got 8 right. This comparison only covered those hard cases. After fine-tuning, the 128-pixel crop alone got 16 right. Combining it with the full image kept one of those correct answers.</p>
         <p>I also tried replacing the fixed crop with a YOLO26n object box and kept the classifier frozen. That fixed 5 images and introduced 17 errors, dropping the total from 2,537 to 2,525. A box around a bowl can still include both the ceramic rim and the food inside.</p>
       </ResultsTable>;
     case "selective-segmentation":
@@ -72,6 +72,32 @@ export function MaterialResults({ section }: { section: string }) {
           ["Full image + center crop", "0", "5,054", "87.90%"],
           ["Full image + center crop + selective segmentation (10% budget)", "519", "5,074", "88.24%"],
         ]} />;
+    case "hyperparameters":
+      return <>
+      <ResultsTable id="pair-loss-ablation" caption="Confusion-pair loss on 2,875 validation images"
+        columns={["Pairwise loss weight", "Correct", "Top-1 accuracy", "Errors within the seven pairs"]}
+        rows={[
+          ["0", "2,363", "82.19%", "105"],
+          ["0.35", "2,371", "82.47%", "106"],
+        ]}>
+        <p>Both runs started from the same DeiT checkpoint and trained for two epochs on the same 4,600 images (200 per material). I fixed the seed, minibatch order, augmentations and learning-rate schedule. At epoch 2, adding the pairwise loss corrected 14 predictions and introduced 6 errors. Within the seven targeted pairs, errors rose from 105 to 106.</p>
+        <p className="material-note">The checkpoint scored 85.36% at 336 pixels before either run. Both short runs finished below it. The original six-epoch run used all 48,875 training images and reached 87.10% with several settings changed together.</p>
+        <p className="material-downloads"><a href="/data/material-recognition/pair-loss-validation.csv" download>Paired validation predictions (CSV)</a></p>
+      </ResultsTable>
+      <ResultsTable id="surface-head-ablation" caption="Surface classifier on 2,875 validation images"
+        columns={["Setting", "Learning rate", "Auxiliary loss weight", "Correct by seed¹", "Mean top-1"]}
+        rows={[
+          ["Original", "0.00045", "0.25", "2,550 / 2,546 / 2,547", "88.61%"],
+          ["Half learning rate", "0.000225", "0.25", "2,543 / 2,544 / 2,546", "88.50%"],
+          ["Double learning rate", "0.0009", "0.25", "2,545 / 2,547 / 2,546", "88.56%"],
+          ["No auxiliary loss", "0.00045", "0", "2,540 / 2,540 / 2,544", "88.39%"],
+          ["Double auxiliary weight", "0.00045", "0.50", "2,548 / 2,547 / 2,548", "88.61%"],
+        ]}>
+        <p>The auxiliary loss trains the mask features to predict the material on their own. Turning it off cost 10, 6 and 3 correct answers across the three seeds. Doubling its weight from 0.25 to 0.50 gave the same mean accuracy. Halving the learning rate cost 7, 2 and 1 correct answers. Doubling it helped on only one seed.</p>
+        <p className="material-note">¹ Counts use seeds 464122, 464123 and 464124 in that order. The original run scored 88.70% with seed 464122. The mean gives each run equal weight.</p>
+        <p className="material-downloads"><a href="/data/material-recognition/surface-head-ablation.csv" download>Results for all 15 runs (CSV)</a></p>
+      </ResultsTable>
+      </>;
     case "runtime":
       return <ResultsTable id="runtime-scores" caption="One image to one label, milliseconds per image"
         columns={["Inference path", "Mean", "P50", "P95", "P99"]}
