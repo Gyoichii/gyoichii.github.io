@@ -463,6 +463,20 @@
       "hint": "District60 street view",
       "art": "world",
       "fit": "contain"
+    },
+    "braking-step": {
+      "title": "First strike · weight transfer",
+      "caption": "Earlier version on the left, braking step on the right. Watch the trailing foot on a hit and a miss. The test repeats at different distances, at full speed and in slow motion.",
+      "hint": "First strike · weight transfer",
+      "art": "motion",
+      "fit": "contain"
+    },
+    "recovery-gaze": {
+      "title": "First strike · gaze during recovery",
+      "caption": "Compare the angle of the head as the sword comes down. On the right the fighter keeps looking at the opponent until the lock releases.",
+      "hint": "First strike · gaze during recovery",
+      "art": "motion",
+      "fit": "contain"
     }
   },
   "friday-night": {
@@ -794,6 +808,43 @@
       "caption": "A 1 m drop with forward speed. At 4× and 3 m/s the controller brakes over several steps and stands. At 6 m/s it falls at every strength, including the earlier gain-scaling rule in the last column.",
       "hint": "MuJoCo C probe, no landing training",
       "art": "motion",
+      "fit": "contain"
+    }
+  },
+  "whynest": {
+    "chase": {
+      "title": "Word order in the first Transformer lesson",
+      "caption": "Cat chases Dog. Each word occurs once. The arrow points from the cat to the dog.",
+      "hint": "Word order in the first Transformer lesson",
+      "art": "web",
+      "fit": "contain"
+    },
+    "swap": {
+      "title": "After swapping the names",
+      "caption": "Dog chases Cat. The arrow has reversed and all three counts remain at one.",
+      "hint": "After swapping the names",
+      "art": "web",
+      "fit": "contain"
+    },
+    "scale": {
+      "title": "A four-reading average",
+      "caption": "The lesson plots a single reading and the mean of four readings on a common scale. The simulation opens underneath.",
+      "hint": "A four-reading average",
+      "art": "web",
+      "fit": "contain"
+    },
+    "transfer": {
+      "title": "A change of trains in Japanese",
+      "caption": "The explanation separates the place of transfer from the destination. The learner’s draft remains in the composer while the answer is open.",
+      "hint": "A change of trains in Japanese",
+      "art": "web",
+      "fit": "contain"
+    },
+    "classroom": {
+      "title": "An empty notebook",
+      "caption": "A new student can start a probability lesson or enrol in a course from the bilingual catalogue.",
+      "hint": "An empty notebook",
+      "art": "web",
       "fit": "contain"
     }
   }

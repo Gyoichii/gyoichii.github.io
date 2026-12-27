@@ -1126,6 +1126,40 @@
     ],
     "poster": "/media/rivering/cable-street-main.webp"
   },
+  "rivering/braking-step": {
+    "id": "rivering/braking-step",
+    "title": "First strike · weight transfer",
+    "caption": "Earlier version on the left, braking step on the right. Watch the trailing foot on a hit and a miss. The test repeats at different distances, at full speed and in slow motion.",
+    "hint": "First strike · weight transfer",
+    "art": "motion",
+    "fit": "contain",
+    "project": "rivering",
+    "sources": [
+      {
+        "src": "/media/rivering/braking-step.mp4",
+        "type": "video",
+        "mime": "video/mp4"
+      }
+    ],
+    "poster": "/media/rivering/braking-step-poster.webp"
+  },
+  "rivering/recovery-gaze": {
+    "id": "rivering/recovery-gaze",
+    "title": "First strike · gaze during recovery",
+    "caption": "Compare the angle of the head as the sword comes down. On the right the fighter keeps looking at the opponent until the lock releases.",
+    "hint": "First strike · gaze during recovery",
+    "art": "motion",
+    "fit": "contain",
+    "project": "rivering",
+    "sources": [
+      {
+        "src": "/media/rivering/recovery-gaze.mp4",
+        "type": "video",
+        "mime": "video/mp4"
+      }
+    ],
+    "poster": "/media/rivering/recovery-gaze-poster.webp"
+  },
   "friday-night/movie-search": {
     "id": "friday-night/movie-search",
     "title": "TMDB movie search",
@@ -1905,5 +1939,90 @@
       }
     ],
     "poster": "/media/supermimic/landing-horizontal-poster.webp"
+  },
+  "whynest/chase": {
+    "id": "whynest/chase",
+    "title": "Word order in the first Transformer lesson",
+    "caption": "Cat chases Dog. Each word occurs once. The arrow points from the cat to the dog.",
+    "hint": "Word order in the first Transformer lesson",
+    "art": "web",
+    "fit": "contain",
+    "project": "whynest",
+    "sources": [
+      {
+        "src": "/media/whynest/chase.webp",
+        "type": "image",
+        "mime": "image/webp"
+      }
+    ],
+    "poster": "/media/whynest/chase.webp"
+  },
+  "whynest/swap": {
+    "id": "whynest/swap",
+    "title": "After swapping the names",
+    "caption": "Dog chases Cat. The arrow has reversed and all three counts remain at one.",
+    "hint": "After swapping the names",
+    "art": "web",
+    "fit": "contain",
+    "project": "whynest",
+    "sources": [
+      {
+        "src": "/media/whynest/swap.webp",
+        "type": "image",
+        "mime": "image/webp"
+      }
+    ],
+    "poster": "/media/whynest/swap.webp"
+  },
+  "whynest/scale": {
+    "id": "whynest/scale",
+    "title": "A four-reading average",
+    "caption": "The lesson plots a single reading and the mean of four readings on a common scale. The simulation opens underneath.",
+    "hint": "A four-reading average",
+    "art": "web",
+    "fit": "contain",
+    "project": "whynest",
+    "sources": [
+      {
+        "src": "/media/whynest/scale.webp",
+        "type": "image",
+        "mime": "image/webp"
+      }
+    ],
+    "poster": "/media/whynest/scale.webp"
+  },
+  "whynest/transfer": {
+    "id": "whynest/transfer",
+    "title": "A change of trains in Japanese",
+    "caption": "The explanation separates the place of transfer from the destination. The learner’s draft remains in the composer while the answer is open.",
+    "hint": "A change of trains in Japanese",
+    "art": "web",
+    "fit": "contain",
+    "project": "whynest",
+    "sources": [
+      {
+        "src": "/media/whynest/transfer.webp",
+        "type": "image",
+        "mime": "image/webp"
+      }
+    ],
+    "poster": "/media/whynest/transfer.webp"
+  },
+  "whynest/classroom": {
+    "id": "whynest/classroom",
+    "title": "An empty notebook",
+    "caption": "A new student can start a probability lesson or enrol in a course from the bilingual catalogue.",
+    "hint": "An empty notebook",
+    "art": "web",
+    "fit": "contain",
+    "project": "whynest",
+    "sources": [
+      {
+        "src": "/media/whynest/classroom.webp",
+        "type": "image",
+        "mime": "image/webp"
+      }
+    ],
+    "poster": "/media/whynest/classroom.webp"
   }
 }

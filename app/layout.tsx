@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s — Weihan Chen",
   },
   description:
-    "Weihan Chen’s engineering portfolio covers Unreal Engine systems, game development, computer vision and web applications.",
+    "Weihan Chen’s games and software, from sword footwork and procedural streets in Unreal Engine to WhyNest, Friday Night and Isomorph.",
   icons: { icon: "/favicon.png" },
   openGraph: {
     type: "website",

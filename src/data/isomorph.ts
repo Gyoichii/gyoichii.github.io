@@ -27,7 +27,7 @@ const groups: SystemGroup[] = [
         summary:
           "The journal holds nine entries: three imported from a Douban watched list and six rated by hand. The watchlist on the right keeps four works saved from the first round. In the card view, Akira is on top. Drag right for interested, left to pass, down if it has already been seen.",
         paragraphs: [
-          "A rating alone does not say why someone liked a film. I keep several taste hypotheses with weights, each citing the journal entries it rests on, and let an adversarial reviewer challenge them before a profile version is published. Every candidate is then rated once per hypothesis. A card is dealt only if its predicted rating and acceptance clear a quality gate, and the slate keeps a quota across film, books and music.",
+          "A rating alone does not say why someone liked a film. I keep several taste hypotheses with weights, each citing the journal entries it rests on, and let an adversarial reviewer challenge them before a profile version is published. Every candidate is then rated once per hypothesis. When the scores are ready, I use both predicted interest and the likely rating after reading or watching. The reader can ask for a particular medium even if their journal has no entries in it yet.",
           "Rating the candidates and writing the reason on each card take time. A background worker prepares the next hand while the reader is away and shows the first three cards as soon as they are written. When the profile changes, the prepared hand is discarded rather than served stale.",
         ],
         detail:
@@ -35,6 +35,18 @@ const groups: SystemGroup[] = [
         tags: ["Competing hypotheses", "Background card stock", "Offline evaluation"],
         media: ["isomorph/journal", "isomorph/cards"],
         diagram: "recommend",
+      },
+      {
+        id: "retrieval",
+        label: "Finding the evidence",
+        headline: "Which review made me think that?",
+        summary: "If the assistant says I like a certain kind of ending, I want it to find the line where I said so. I took ten claims from one taste profile, removed the work titles from the queries and checked whether the original evidence came back in the first three results.",
+        paragraphs: [
+          "Sorting by rating found a source in 2 of 10 searches. Sorting by recency found one in 4. Searching the reader’s own reviews found one in all 10. Adding extracted opinions actually lowered average precision in the first three results from 90% to 86.7%, so I kept the original writing first.",
+        ],
+        detail: "This was a retrieval diagnostic on one local profile with 48 works and 18 reviews. The seven observations and three hypotheses came from the same profile as the reference citations. The exercise measures whether the system can recover its evidence. It cannot tell us how a new reader will rate a recommendation.",
+        tags: ["Retrieval", "Source attribution", "Top-three precision"],
+        media: [],
       },
     ],
   },
@@ -131,12 +143,12 @@ export const isomorph: Project = {
   number: "07",
   title: "Isomorph",
   category: "AI agents / Recommendation",
-  period: "Nov 2026",
+  period: "Nov 2026 — Present",
   role: "Sole developer",
   team: "Personal project",
   intro: "A taste journal with recommendations and a conversational agent.",
   cardSummary:
-    "A journal for films, books and music that models taste from ratings, recommends works as cards and adds a conversational agent with its own harness.",
+    "A journal for films, books and music. I tested whether the assistant can trace what it thinks I like back to a line I actually wrote.",
   deck: "Isomorph keeps a reader’s ratings of films, books and music, models their taste as competing hypotheses and deals recommendations as cards. A conversational companion sits beside the map. I built the harness around it myself: what each turn may do, how much it may spend, what it is allowed to remember, and how a prompt change is measured before it ships.",
   tags: ["Python", "FastAPI", "LangGraph", "PostgreSQL", "pgvector", "DeepSeek", "MCP", "Three.js", "TypeScript"],
   hero: "isomorph/atlas",

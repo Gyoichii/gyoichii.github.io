@@ -1,3 +1,4 @@
+import { whynest } from "./whynest";
 import { material } from "./material";
 import { isomorph } from "./isomorph";
 import { supermimic } from "./supermimic";
@@ -38,7 +39,7 @@ export type Project = {
 const riveringGroups: SystemGroup[] = [
   {
     id: "world-generation",
-    label: "Street layout & utilities",
+    label: "Streets & shopfronts",
     systems: [
       {
         id: "pcg-urban-village",
@@ -67,6 +68,19 @@ const riveringGroups: SystemGroup[] = [
           "rivering/pcg-graph",
         ],
         diagram: "pcg",
+      },
+      {
+        id: "shop-signs",
+        label: "Shop signs",
+        headline: "Four businesses, one signboard",
+        summary: "What gives a row of shops its rhythm? I kept one signboard, its brackets and the camera in place, then gave it to four different businesses. Switch shops and turn weathering off to see what comes from the lettering and what comes from exposure.",
+        paragraphs: [
+          "The sign tool separates the spacing and size of the main characters from the rest of the layout. I can keep a name on one line, enlarge just the words for the product, and still leave room for a branch name, a small menu or a printed illustration.",
+          "I also changed how the village generator meets the street. A shop can now turn a corner, open at the back or sit above the pavement with a landing. That makes the position of a door as important as the lettering over it.",
+        ],
+        detail: "These eight Unreal renders come from one layout study. The tool varies print, sun exposure, rain streaks and dust independently. The references guide the appearance of the signs. They do not establish when a particular design was in use.",
+        tags: ["Procedural typography", "Unreal Engine", "Python", "JavaScript"],
+        media: [],
       },
       {
         id: "street-cables",
@@ -268,6 +282,19 @@ const riveringGroups: SystemGroup[] = [
         diagram: "combat",
       },
       {
+        id: "braking-step",
+        label: "Sword footwork",
+        headline: "Where does the back foot go after a lunge?",
+        summary: "Watch the right foot just after the first cut. On the left, the character has covered the distance but the foot trails behind. On the right, it comes through to catch the body. The next trial takes the target out of reach.",
+        paragraphs: [
+          "I wanted the same sword swing to work from several starting distances. Mover still decides how far the character travels. My C++ animation pass uses that travel, the time left in the swing and the character’s reach to plan when each foot can leave the ground and take weight again.",
+          "The second recording follows the head. The original recovery pulled the character’s gaze down with the blade. I now track the opponent’s height during recovery and release the correction as the character returns to a free pose. The blade keeps its authored path.",
+        ],
+        detail: "Both comparisons are Play in Editor captures on level ground, with the earlier version on the left. The first includes real-time and slowed playback. This is procedural animation in the game, separate from the offline SuperMimic experiments.",
+        tags: ["C++", "Mover", "Foot placement", "Animation layering"],
+        media: ["rivering/braking-step", "rivering/recovery-gaze"],
+      },
+      {
         id: "melee-sweep",
         label: "Melee hit detection",
         headline: "Continuous melee hit detection",
@@ -329,8 +356,8 @@ export const rivering: Project = {
   team: "Personal project",
   intro: "An Unreal Engine 5 action game.",
   cardSummary:
-    "An urban village, editable river valleys, procedural lightning and katana locomotion in Unreal Engine 5.",
-  deck: "An independent project combining C++ combat systems, GASP / Mover integration, and native PCG building generation. Python / Blender tools produce the modular environment assets.",
+    "An Unreal Engine action game. Step through a sword lunge, change the signs on a village street or follow the cables between buildings.",
+  deck: "I write the C++ that moves a fighter through a sword cut and the tools that build the street beneath their feet. The same district needs to read as a neighbourhood from a rooftop and leave enough room for a fight at ground level.",
   tags: [
     "C++",
     "Unreal Engine 5",
@@ -348,9 +375,9 @@ export const friday: Project = {
   number: "02",
   title: "Friday Night",
   category: "Backend / Web application",
-  period: "Jun 2026",
-  role: "Developer",
-  team: "Web application",
+  period: "Jun 2026 — Present",
+  role: "Independent developer",
+  team: "Live web application",
   intro: "Choose a film and watch it together.",
   cardSummary:
     "Browse a shared DVD shelf, vote on films, and watch together in a virtual living room.",
@@ -387,9 +414,9 @@ export const friday: Project = {
       summary: "In the opening recording, Alex and Mina sit on the same sofa while Big Buck Bunny plays on the TV. The courtyard and cinema screenshots show two more places I built for members to meet.",
       paragraphs: [
         "Each viewer’s browser plays its own copy of the video. I share the room’s play state and position over WebSocket so either person at the TV can pause or seek for both. The tricky case was a delayed progress update arriving just after someone moved the playhead. Accepting it would send the room back to where it had been.",
-        "I gave commands and progress reports an order. Once the room accepts a seek, it ignores older reports. If the browser reporting progress disconnects, the room pauses at its saved position and the next reporter starts there. The person who first switched on the TV can leave without taking the controls with them.",
+        "I serialize competing commands with a PostgreSQL row lock for each room and track the order of each client’s reports. Once the room accepts a seek, it ignores older reports. If the browser reporting progress disconnects, the room pauses at its saved position and the next reporter starts there. The person who first switched on the TV can leave without taking the controls with them.",
       ],
-      detail: "The server tracks who is present in the scene and which avatar occupies each seat. I tested alternating playback commands and a stale progress report with two clients. The sofa recording shows one viewer’s screen with two demo accounts and a locally cached clip.",
+      detail: "I tested competing playback commands and a late progress report with two clients. In a separate local load test, 100 hosts paused at once across 100 rooms with 500 WebSocket connections. All 400 viewers received the correct version. The 95th percentile from the host’s HTTP request to the viewer parsing the update was 40.6 ms. All clients and the server ran on one machine.",
       tags: ["Multiplayer", "Shared playback"],
       media: ["friday-night/courtyard", "friday-night/cinema"],
     },
@@ -438,7 +465,7 @@ export const friday: Project = {
       summary: "The desktop and phone screenshots show the public sign-in page. When I moved Friday Night from Python and SQLite to Spring Boot and PostgreSQL, members already had passwords, sessions and film lists they expected to find on the other side.",
       paragraphs: [
         "I kept the existing URLs, password format and signed sessions compatible, then imported the accounts and group data. To check the move, I compared the imported tables with a read-only snapshot and opened the watchlists and rooms in a browser using the imported data.",
-        "I moved accounts, votes and room state into the Java service. I kept the video resolver and relay in Python because they already handled the different streaming formats. Java checks that a viewer belongs to the room before authorizing the media request.",
+        "Spring Boot now handles room state, playback, the media relay and saved playback preferences. I kept Python for one narrow job in the playback path. When a web page needs to be unpacked to find its media, Java starts a separate extractor process.",
       ],
       detail: "The migration check compared 17 tables from a local snapshot, including group memberships, movie records, comments and avatar images. The public login captures show the entry point after deployment.",
       sourceLink: {
@@ -636,4 +663,4 @@ export const disaster: Project = {
     },
   ],
 };
-export const projects = [rivering, friday, wayjia, avatar, disaster, material, isomorph, supermimic];
+export const projects = [rivering, whynest, friday, isomorph, supermimic, wayjia, avatar, disaster, material];

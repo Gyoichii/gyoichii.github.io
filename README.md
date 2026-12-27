@@ -2,7 +2,7 @@
 
 Live: **https://gyoichii.github.io/**
 
-Static Next.js / React / TypeScript portfolio with eight engineering case studies, mixed-media galleries, and a self-hosted font. No database, login, tracking script or runtime server.
+Static Next.js / React / TypeScript portfolio with nine engineering case studies, mixed-media galleries, and a self-hosted font. No database, login, tracking script or runtime server.
 
 ## Run
 
@@ -44,6 +44,8 @@ Another host can serve the entire `out/` directory at its domain root, preservin
 
 ## Provenance
 
+- WhyNest: English captures from a local demo with a new notebook. The small scale experiment recreates the repeated-measurement lesson using normal densities. Catalogue totals refer to the December development build.
+- Rivering: the sign switcher uses eight Unreal renders for one board. Both first-strike comparisons are full-length, silent Play in Editor recordings re-encoded at 720p. The street footage predates the newest shop layouts.
 - Rivering: owner-supplied Unreal captures show building-height changes (MP4), interactive dimensions (GIF), a complete in-game occlusion walkthrough (GIF), and three building variants (WebP). The variant image is also the home/project cover. Two earlier Python/Blender previews remain explicitly labelled asset studies. GIFs include static posters for pause and reduced-motion preferences.
 - Additional Rivering media: combat, Control Rig vertical aiming, and building-occlusion MP4s with trimmed starts/ends; a complete material-instance recording retaining the final rotation adjustment; four glass/wall/parameter screenshots. All are supplied captures. The material recording is remuxed without re-encoding or temporal cuts.
 - Short Rivering recordings of skills/VFX, close-range hit feedback and sweep debugging are looping GIFs with static pause posters. The longer block-movement recording remains an MP4. The supplied PCG graph screenshot uses lossless WebP to preserve node labels.
@@ -61,4 +63,4 @@ Source projects remained read-only. This repository contains portfolio code and 
 
 ## Validation
 
-The production export was browser-checked at 1440, 1024 and 390 px on all four routes, covering overflow, image loading, console errors, direct refresh, navigation and lightbox keyboard/focus behavior. Temporary MP4/WebM/GIF fixtures verify playback and reduced-motion behavior and are not shipped. Website validation does not imply new runtime testing of the featured projects.
+The production export was browser-checked at 1440, 1024 and 390 px on the home page and project routes, covering overflow, image loading, console errors, direct refresh, navigation and lightbox keyboard/focus behavior. Temporary MP4/WebM/GIF fixtures verify playback and reduced-motion behavior and are not shipped. Website validation does not imply new runtime testing of the featured projects.

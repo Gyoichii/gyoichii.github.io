@@ -6,6 +6,7 @@ import { ChapterNav, Icon } from "./Navigation";
 import { Diagram } from "./Diagrams";
 import { AvatarErrors, AvatarExamples, AvatarMetrics, AvatarModels, BulletinExercise } from "./CaseEvidence";
 import { FridayStyles } from "./FridayStyles";
+import { SignStudy, WeighingStudy } from "./FieldStudies";
 import { CableRoutes } from "./CableRoutes";
 import { MaterialResults } from "./MaterialResults";
 import { IsomorphArchitecture } from "./IsomorphArchitecture";
@@ -13,8 +14,9 @@ import { SuperMimicResults } from "./SuperMimicResults";
 
 const data = manifest as Record<string, MediaItem>;
 const scope: Record<string, { title: string; text: string }> = {
+  whynest: { title: "Classroom build", text: "These English screenshots use a fresh local notebook in demo mode. The Japanese exercise uses a phone-sized browser window. Course counts and the five word-order experiments refer to the December development build. The public classroom may run a different version." },
   "material-recognition": { title: "Evaluation scope", text: "On MINC-2500 split 1, I used the validation images for error analysis, checkpoint selection and budget comparisons. I then evaluated the final model on the separate test images with its weights and confidence threshold fixed. ObjectFolder Real uses held-out physical objects. The timing measurements start with a decoded image and a known query point." },
-  rivering: { title: "Development status", text: "The editor recordings show authoring tools. The gameplay and Niagara clips show their respective in-engine test scenes." },
+  rivering: { title: "Development status", text: "The gameplay and Niagara clips show in-engine tests. The sign switcher uses renders from the authoring tool. The street footage predates the latest shop layouts." },
   wayjia: { title: "Team & credits", text: "I was the programmer and producer. The in-game credits list the contributors to art, writing, music and voice acting." },
   "avatar-review": { title: "Evaluation scope", text: "All results come from offline tests. The four demo images were scored on their original center crops before publication redactions. The overall comparison reuses the original labeled crops. The per-check table reports the original evaluation. Later artwork, sign and identity comparisons each use their own labeled samples. An AI assistant reviewed the visible crops for the 85-image follow-up before the models were scored." },
   "disaster-chatbot": { title: "Exercise data", text: "The screenshots come from the local Django project. The exercise supplies fictional bulletins, model replies, shelter listings, road closures and routing responses. The interface, citation validation, closure check, subscription matching and event history run in the app. The delivery chart is a separate local simulation." },
@@ -33,6 +35,8 @@ function ProjectChapter({ system, slug }: { system: System; slug: string }) {
     {footageFirst && gallery}
     {system.paragraphs?.map(paragraph => <p className="chapter-explanation" key={paragraph}>{paragraph}</p>)}
     {system.id === "street-cables" && <CableRoutes />}
+    {system.id === "shop-signs" && <SignStudy />}
+    {system.id === "weighing" && <WeighingStudy />}
     {slug === "friday-night" && system.id === "visual-styles" && <FridayStyles />}
     {slug === "avatar-review" && system.id === "visible-crop" && <AvatarExamples />}
     {slug === "avatar-review" && system.id === "model-selection" && <AvatarModels />}
@@ -67,6 +71,8 @@ export function ProjectPage({ project }: { project: Project }) {
             <dt>Context</dt><dd>{project.team}</dd><dt>Period</dt><dd>{project.period}</dd>
             <dt>Tools</dt><dd>{project.tags.join(" · ")}</dd></dl>
           {project.slug === "friday-night" && <a className="command" href="https://fridaynight.love" target="_blank" rel="noopener noreferrer">Visit fridaynight.love ↗</a>}
+          {project.slug === "isomorph" && <a className="command" href="https://isomorph.me/" target="_blank" rel="noopener noreferrer">Visit isomorph.me ↗</a>}
+          {project.slug === "whynest" && <a className="command" href="https://whynest.school/" target="_blank" rel="noopener noreferrer">Visit whynest.school ↗</a>}
         </div>
         <Gallery items={[data[project.hero]]} featured />
       </header>

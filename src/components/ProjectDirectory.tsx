@@ -8,8 +8,15 @@ import { Icon } from "./Navigation";
 
 const folders = [
   { name: "Unreal Engine", slugs: ["rivering", "supermimic"] },
-  { name: "Software & ML", slugs: ["isomorph", "friday-night", "avatar-review", "material-recognition", "disaster-chatbot"] },
+  { name: "Web applications", slugs: ["whynest", "friday-night", "isomorph"] },
+  { name: "Machine learning", slugs: ["avatar-review", "material-recognition", "disaster-chatbot"] },
   { name: "Games", slugs: ["wayjia"] },
+];
+const recent = [
+  ["rivering/#shop-signs", "rivering/signs/buns", "Shop signs"],
+  ["whynest/#weighing", "whynest/scale", "Faulty scale"],
+  ["rivering/#braking-step", "rivering/braking-step-poster", "Footwork"],
+  ["isomorph/#retrieval", "isomorph/atlas", "Taste evidence"],
 ];
 function subscribe(callback: () => void) {
   window.addEventListener("popstate", callback);
@@ -60,10 +67,20 @@ export function ProjectDirectory() {
       </div>
       <p className="project-summary">{selected.cardSummary}</p>
       <div className="preview-content">
-        <figure className="project-preview-image" key={selected.slug}>
-          <Link href={base} aria-label={`Open ${selected.title} overview`}><MediaPreview item={media} paused priority /></Link>
-          <figcaption><Icon name={media.sources[0]?.type === "video" ? "film" : "computer"} />{media.title}</figcaption>
-        </figure>
+        <div>
+          <figure className="project-preview-image" key={selected.slug}>
+            <Link href={base} aria-label={`Open ${selected.title} overview`}><MediaPreview item={media} paused priority /></Link>
+            <figcaption><Icon name={media.sources[0]?.type === "video" ? "film" : "computer"} />{media.title}</figcaption>
+          </figure>
+          {selected.slug === "rivering" && <nav className="recent-studies" aria-label="Recent work across projects">
+            <h2 className="pane-label"><Icon name="folder" />Recent work across projects</h2>
+            <div>{recent.map(([url, image, label]) =>
+              <Link href={"/projects/" + url} key={url}>
+                <img src={"/media/" + image + ".webp"} width="180" height="98" alt="" />
+                {label}
+              </Link>)}</div>
+          </nav>}
+        </div>
         <nav className="contents-list" aria-label={`${selected.title} chapters`}>
           {groups.map(group => <div key={group.id}><h2><Icon name="folder" />{group.label}</h2>
             <ul>{group.systems.map(s => <li key={s.id}><Link href={base + "#" + s.id}>{s.label}</Link></li>)}</ul>
